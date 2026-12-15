@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>바깥남자 히든 캐비닛</title>
+  <style>
+    :root {
+      --bg: #11120e;
+      --surface: #1b1d17;
+      --surface-alt: #24271f;
+      --text: #f3f4ef;
+      --text-muted: #9fa495;
+      --border: #2f3328;
+      --forest: #496b1b;
+      --lime: #cde834;
+      --lime-text: #11120e;
+      --orange: #ef5b25;
+      --badge-sold: #575b50;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #273712 0%, var(--forest) 55%, #557a20 100%);
+      border: 1px solid #597c24;
+      margin-bottom: 16px;
+    }
+    .hero-top-tear {
+      display: block;
+      width: 100%;
+      height: 18px;
+      background: #1a2110;
+    }
+    .hero-inner {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .hero-eyebrow {
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-family: "Black Han Sans", "Do Hyeon", sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--lime);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .hero-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .hero-tags span {
+      background: rgba(17, 18, 14, 0.32);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(17, 18, 14, 0.65);
+      border: 1px solid rgba(205, 232, 52, 0.45);
+      color: var(--lime);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-link.yt {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .pill-link:active { opacity: 0.75; }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 40px 12px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Pretendard", sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .search-input:focus {
+      border-color: var(--lime);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.show {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--lime-text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .card.hidden {
+      display: none;
+    }
+    .gallery {
+      position: relative;
+      background: var(--surface-alt);
+    }
+    .main-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .slider {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .slider::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge-group {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .num-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(17, 18, 14, 0.85);
+      border: 1px solid rgba(205, 232, 52, 0.55);
+      color: var(--lime);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      background: var(--lime);
+      color: var(--lime-text);
+    }
+    .photo-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .thumbs::-webkit-scrollbar { display: none; }
+    .thumb {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: var(--surface-alt);
+      cursor: pointer;
+      opacity: 0.55;
+    }
+    .thumb.active {
+      border-color: var(--lime);
+      opacity: 1;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .brand-tag {
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .item-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .item-price {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--lime);
+      line-height: 1.1;
+    }
+    .retail-price {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .discount-tag {
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .specs dt {
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .specs dd {
+      color: var(--text);
+      word-break: break-word;
+    }
+    .item-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .dm-helper {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .dm-snippet {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .dm-snippet strong {
+      display: block;
+      font-size: 11px;
+      color: var(--lime);
+      margin-bottom: 2px;
+    }
+    .dm-snippet span {
+      color: var(--text);
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      word-break: break-all;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--lime-text);
+      text-decoration: none;
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 16px;
+      text-align: center;
+    }
+    .btn-primary:active { opacity: 0.8; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 44px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .empty-state.show {
+      display: block;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .pagination.hidden {
+      display: none;
+    }
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-btn.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--lime-text);
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <svg class="hero-top-tear" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L800,0 L800,6 L760,12 L720,7 L680,15 L635,8 L590,16 L540,9 L495,18 L445,8 L395,15 L345,7 L295,16 L245,9 L195,17 L145,8 L95,15 L45,9 L0,14 Z" fill="#1a2110"/>
+        <path d="M0,14 L45,9 L95,15 L145,8 L195,17 L245,9 L295,16 L345,7 L395,15 L445,8 L495,18 L540,9 L590,16 L635,8 L680,15 L720,7 L760,12 L800,6 L800,11 L760,16 L720,11 L680,19 L635,13 L590,20 L540,14 L495,22 L445,13 L395,19 L345,12 L295,20 L245,14 L195,21 L145,13 L95,19 L45,14 L0,18 Z" fill="#f3f4ef"/>
+      </svg>
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">바깥으로 나온 집돌이 아재의 플리마켓</div>
+          <h1>바깥남자 히든 캐비닛</h1>
+          <div class="hero-tags">
+            <span>#아웃도어</span>
+            <span>#패션</span>
+            <span>#실착소장템</span>
+            <span>직거래(성북·용산) &amp; 택배</span>
+          </div>
+        </div>
+        <div class="hero-links">
+          <a class="pill-link" href="https://www.instagram.com/bakkat_namza/">@bakkat_namza</a>
+          <a class="pill-link yt" href="https://www.youtube.com/@bakkatnamza">YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="번호(#01), 브랜드, 상품명, 사이즈로 검색" autocomplete="off">
+      <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="카테고리 필터">
+      <button class="filter-btn active" data-filter="all">전체 (2)</button>
+      <button class="filter-btn" data-filter="available">판매중 (2)</button>
+      <button class="filter-btn" data-filter="shoes">슈즈 (1)</button>
+      <button class="filter-btn" data-filter="shirts">셔츠 (1)</button>
+    </div>
+
+    <main class="grid" id="grid">
+      <article class="card" data-category="shoes" data-status="available" data-search="#01 01 nike 나이키 에어 맥스 뮤즈 w 블랙 메탈릭 실버 250 fv1920-003 80000 8만원 신발">
+        <div class="gallery">
+          <div class="main-img-wrap">
+            <div class="slider">
+              <div class="slide"><img class="main-img" src="images/nike-1.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 1"></div>
+              <div class="slide"><img class="main-img" src="images/nike-2.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 2"></div>
+              <div class="slide"><img class="main-img" src="images/nike-3.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 3"></div>
+              <div class="slide"><img class="main-img" src="images/nike-4.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 4"></div>
+              <div class="slide"><img class="main-img" src="images/nike-5.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 5"></div>
+              <div class="slide"><img class="main-img" src="images/nike-6.jpg" alt="나이키 에어 맥스 뮤즈 W 사진 6"></div>
+            </div>
+            <div class="badge-group">
+              <span class="num-badge">#01</span>
+              <span class="status-badge">판매중</span>
+            </div>
+            <span class="photo-count">1 / 6</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" data-idx="0" aria-label="사진 1"><img src="images/nike-1.jpg" alt=""></button>
+            <button class="thumb" data-idx="1" aria-label="사진 2"><img src="images/nike-2.jpg" alt=""></button>
+            <button class="thumb" data-idx="2" aria-label="사진 3"><img src="images/nike-3.jpg" alt=""></button>
+            <button class="thumb" data-idx="3" aria-label="사진 4"><img src="images/nike-4.jpg" alt=""></button>
+            <button class="thumb" data-idx="4" aria-label="사진 5"><img src="images/nike-5.jpg" alt=""></button>
+            <button class="thumb" data-idx="5" aria-label="사진 6"><img src="images/nike-6.jpg" alt=""></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="item-meta">
+              <span class="brand-tag">#01 · NIKE</span>
+              <span>FV1920-003</span>
+            </div>
+            <h2 class="item-title">나이키 에어 맥스 뮤즈 W 블랙 · 메탈릭 실버</h2>
+          </div>
+          <div class="price-row">
+            <span class="item-price">80,000원</span>
+            <span class="retail-price">정가 189,000원</span>
+            <span class="discount-tag">58% OFF</span>
+          </div>
+          <dl class="specs">
+            <dt>사이즈</dt><dd>250mm (US 8 / EUR 39)</dd>
+            <dt>컬러</dt><dd>블랙 / 메탈릭 실버</dd>
+            <dt>품번</dt><dd>FV1920-003</dd>
+            <dt>상태</dt><dd>구매 후 실착 1회 (거의 새상품급)</dd>
+          </dl>
+          <p class="item-note">유광·메쉬 믹스 어퍼에 에어맥스 아웃솔이 들어간 올블랙 모델이에요. 구매 후 딱 1회만 착용해 밑창 마모 없이 전체적으로 새상품급 컨디션입니다.</p>
+          <div class="dm-helper">
+            <div class="dm-snippet">
+              <strong>터치하면 전체 선택 · 복사 후 DM에 붙여넣어 주세요</strong>
+              <span class="copy-target">[#01] 나이키 에어 맥스 뮤즈 W (250 / 80,000원) 구매 문의</span>
+            </div>
+            <a class="btn-primary" href="https://ig.me/m/bakkat_namza">인스타 DM으로 구매 문의</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="shirts" data-status="available" data-search="#02 02 breuer paris 브루어 파리스 린넨 100% 셔츠 블루 105 43 17 ed8sm51ls340ebu 40000 4만원 남방">
+        <div class="gallery">
+          <div class="main-img-wrap">
+            <div class="slider">
+              <div class="slide"><img class="main-img" src="images/breuer-1.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 1"></div>
+              <div class="slide"><img class="main-img" src="images/breuer-2.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 2"></div>
+              <div class="slide"><img class="main-img" src="images/breuer-3.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 3"></div>
+              <div class="slide"><img class="main-img" src="images/breuer-4.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 4"></div>
+              <div class="slide"><img class="main-img" src="images/breuer-5.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 5"></div>
+              <div class="slide"><img class="main-img" src="images/breuer-6.jpg" alt="브루어 파리스 린넨 100% 셔츠 사진 6"></div>
+            </div>
+            <div class="badge-group">
+              <span class="num-badge">#02</span>
+              <span class="status-badge">판매중</span>
+            </div>
+            <span class="photo-count">1 / 6</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" data-idx="0" aria-label="사진 1"><img src="images/breuer-1.jpg" alt=""></button>
+            <button class="thumb" data-idx="1" aria-label="사진 2"><img src="images/breuer-2.jpg" alt=""></button>
+            <button class="thumb" data-idx="2" aria-label="사진 3"><img src="images/breuer-3.jpg" alt=""></button>
+            <button class="thumb" data-idx="3" aria-label="사진 4"><img src="images/breuer-4.jpg" alt=""></button>
+            <button class="thumb" data-idx="4" aria-label="사진 5"><img src="images/breuer-5.jpg" alt=""></button>
+            <button class="thumb" data-idx="5" aria-label="사진 6"><img src="images/breuer-6.jpg" alt=""></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="item-meta">
+              <span class="brand-tag">#02 · BREUER PARIS</span>
+              <span>ED8SM51LS340EBU</span>
+            </div>
+            <h2 class="item-title">브루어 파리스 린넨 100% 셔츠 블루</h2>
+          </div>
+          <div class="item-price">40,000원</div>
+          <dl class="specs">
+            <dt>사이즈</dt><dd>105 (카라 표기 43 / 17)</dd>
+            <dt>소재</dt><dd>마(린넨) 100% · 한국 제조</dd>
+            <dt>컬러</dt><dd>더스티 블루 / 인디고 톤</dd>
+            <dt>상태</dt><dd>오염·하자 없이 깔끔한 상태</dd>
+          </dl>
+          <p class="item-note">가슴 포켓·플라켓 B 자수 디테일과 자개 느낌 단추가 들어간 100% 린넨 셔츠입니다. 통기성 좋은 조직감이라 봄~가을 단품·레이어드 모두 편해요.</p>
+          <div class="dm-helper">
+            <div class="dm-snippet">
+              <strong>터치하면 전체 선택 · 복사 후 DM에 붙여넣어 주세요</strong>
+              <span class="copy-target">[#02] 브루어 파리스 린넨 셔츠 (105 / 40,000원) 구매 문의</span>
+            </div>
+            <a class="btn-primary" href="https://ig.me/m/bakkat_namza">인스타 DM으로 구매 문의</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <div id="emptyState" class="empty-state">조건에 맞는 상품이 아직 없어요. 다른 검색어나 카테고리를 눌러 보세요!</div>
+    <nav id="pagination" class="pagination hidden" aria-label="페이지 이동"></nav>
+
+    <footer>
+      <span>구매·사이즈 문의는 각 상품의 DM 버튼으로 편하게 주세요.</span>
+      <span>Updated 2026.12.15</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".card").forEach(card => {
+      const slider = card.querySelector(".slider");
+      const countEl = card.querySelector(".photo-count");
+      const thumbs = card.querySelectorAll(".thumb");
+      const total = thumbs.length;
+
+      function setActive(idx) {
+        countEl.textContent = `${idx + 1} / ${total}`;
+        thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
+      }
+
+      slider.addEventListener("scroll", () => {
+        const w = slider.clientWidth || 1;
+        const idx = Math.min(total - 1, Math.max(0, Math.round(slider.scrollLeft / w)));
+        setActive(idx);
+      }, { passive: true });
+
+      thumbs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          slider.scrollTo({ left: idx * slider.clientWidth, behavior: "smooth" });
+          setActive(idx);
+        });
+      });
+    });
+
+    const PAGE_SIZE = 10;
+    let activeFilter = "all";
+    let currentPage = 1;
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const emptyState = document.getElementById("emptyState");
+    const paginationEl = document.getElementById("pagination");
+
+    function applyFilters(resetPage = false) {
+      if (resetPage) currentPage = 1;
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle("show", q.length > 0);
+
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const matched = [];
+
+      cards.forEach(card => {
+        const matchFilter =
+          activeFilter === "all" ||
+          (activeFilter === "available" && card.dataset.status === "available") ||
+          card.dataset.category === activeFilter;
+
+        const haystack = (card.dataset.search + " " + card.textContent).toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+
+        if (matchFilter && matchQuery) {
+          matched.push(card);
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = start + PAGE_SIZE;
+      matched.forEach((card, idx) => {
+        card.classList.toggle("hidden", idx < start || idx >= end);
+      });
+
+      emptyState.classList.toggle("show", matched.length === 0);
+      renderPagination(totalPages, matched.length);
+    }
+
+    function renderPagination(totalPages, totalItems) {
+      if (totalItems <= PAGE_SIZE) {
+        paginationEl.classList.add("hidden");
+        paginationEl.innerHTML = "";
+        return;
+      }
+      paginationEl.classList.remove("hidden");
+      let html = `<button class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>이전</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        html += `<button class="page-btn ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`;
+      }
+      html += `<button class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>다음</button>`;
+      paginationEl.innerHTML = html;
+      paginationEl.querySelectorAll(".page-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = Number(btn.dataset.page);
+          if (p >= 1 && p <= totalPages && p !== currentPage) {
+            currentPage = p;
+            applyFilters(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters(true);
+      });
+    });
+
+    searchInput.addEventListener("input", () => applyFilters(true));
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters(true);
+      searchInput.focus();
+    });
+
+    applyFilters(true);
+
+    document.querySelectorAll(".dm-snippet").forEach(box => {
+      box.addEventListener("click", () => {
+        const target = box.querySelector(".copy-target");
+        if (!target || !window.getSelection) return;
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+    });
+  </script>
+</body>
+</html>
