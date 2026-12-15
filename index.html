@@ -343,6 +343,7 @@
       object-fit: contain;
       border-radius: 8px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+      cursor: zoom-out;
     }
     .lightbox-nav {
       position: absolute;
@@ -1134,6 +1135,7 @@
     });
 
     lbClose.addEventListener("click", closeLightbox);
+    lbImg.addEventListener("click", closeLightbox);
     lbPrev.addEventListener("click", (e) => {
       e.stopPropagation();
       lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
