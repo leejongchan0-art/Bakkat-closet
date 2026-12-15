@@ -272,6 +272,15 @@
       background: var(--lime);
       color: var(--lime-text);
     }
+    .status-badge.pick {
+      background: var(--orange);
+      color: #ffffff;
+    }
+    .ftc-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
     .photo-count {
       position: absolute;
       bottom: 10px;
@@ -528,10 +537,11 @@
     </div>
 
     <div class="filters" role="tablist" aria-label="카테고리 필터">
-      <button class="filter-btn active" data-filter="all">전체 (2)</button>
+      <button class="filter-btn active" data-filter="all">전체 (3)</button>
       <button class="filter-btn" data-filter="available">판매중 (2)</button>
       <button class="filter-btn" data-filter="shoes">슈즈 (1)</button>
       <button class="filter-btn" data-filter="shirts">셔츠 (1)</button>
+      <button class="filter-btn" data-filter="picks">추천템 (1)</button>
     </div>
 
     <main class="grid" id="grid">
@@ -639,6 +649,46 @@
               <span class="copy-target">[#02] 브루어 파리스 린넨 셔츠 (105 / 40,000원) 구매 문의</span>
             </div>
             <a class="btn-primary" href="https://ig.me/m/bakkat_namza">인스타 DM으로 구매 문의</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="picks" data-status="pick" data-search="#03 03 leftseoul 레프트서울 에비에이터 b-3 b3 무스탕 브라운 89000 8만9천원 쿠팡 추천템 아우터 자켓">
+        <div class="gallery">
+          <div class="main-img-wrap">
+            <div class="slider">
+              <div class="slide"><img class="main-img" src="images/b3-mustang.png" alt="LEFTSEOUL 에비에이터 B-3 무스탕 브라운"></div>
+            </div>
+            <div class="badge-group">
+              <span class="num-badge">#03</span>
+              <span class="status-badge pick">추천템</span>
+            </div>
+            <span class="photo-count">1 / 1</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" data-idx="0" aria-label="사진 1"><img src="images/b3-mustang.png" alt=""></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="item-meta">
+              <span class="brand-tag">#03 · LEFTSEOUL (추천템)</span>
+              <span>COUPANG</span>
+            </div>
+            <h2 class="item-title">LEFTSEOUL 에비에이터 B-3 무스탕 브라운</h2>
+          </div>
+          <div class="price-row">
+            <span class="item-price">89,000원</span>
+          </div>
+          <dl class="specs">
+            <dt>구분</dt><dd>쿠팡 파트너스 추천템 (새상품)</dd>
+            <dt>컬러</dt><dd>브라운</dd>
+            <dt>포인트</dt><dd>입문용 가성비 B-3 무스탕</dd>
+          </dl>
+          <p class="item-note">쇼츠에서 소개한 아비렉스 B-3 스타일을 부담 없는 가격대로 입문해 보기 좋은 데일리 B-3 무스탕입니다.</p>
+          <div class="dm-helper">
+            <a class="btn-primary" href="https://link.coupang.com/a/jvif68nmb6">쿠팡에서 상품 보러가기</a>
+            <p class="ftc-note">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           </div>
         </div>
       </article>
