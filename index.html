@@ -15,18 +15,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
-      --bg: #11120e;
-      --surface: #1b1d17;
-      --surface-alt: #24271f;
-      --text: #f3f4ef;
-      --text-muted: #9fa495;
-      --border: #2f3328;
-      --forest: #496b1b;
-      --lime: #cde834;
-      --lime-text: #11120e;
-      --orange: #ef5b25;
-      --badge-sold: #575b50;
-      --radius: 14px;
+      --bg: #f3ede0;
+      --surface: #fbf8f1;
+      --surface-alt: #ebe3d3;
+      --text: #211f1a;
+      --text-muted: #665f52;
+      --border: #d5cab4;
+      --navy: #1e3048;
+      --olive: #3f5538;
+      --rust: #a83c2b;
+      --brass: #c48f2a;
+      --badge-sold: #8b8273;
+      --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -44,54 +44,70 @@
 
     .hero {
       position: relative;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(155deg, #273712 0%, var(--forest) 55%, #557a20 100%);
-      border: 1px solid #597c24;
-      margin-bottom: 16px;
+      background: #fbf8f1;
+      border: 2px solid var(--navy);
+      box-shadow: 0 4px 16px rgba(30, 48, 72, 0.08);
+      margin-bottom: 18px;
     }
-    .hero-top-tear {
-      display: block;
-      width: 100%;
-      height: 18px;
-      background: #1a2110;
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--rust);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+    .hero-woven-bar {
+      background: var(--navy);
+      color: #f3ede0;
+      padding: 8px 18px;
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .hero-inner {
-      padding: 14px 18px 18px;
+      padding: 18px 20px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
     }
     .hero-eyebrow {
-      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-family: "Hahmlet", "Pretendard", serif;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.88);
-      letter-spacing: 0.02em;
-      margin-bottom: 2px;
+      font-weight: 600;
+      color: var(--rust);
+      letter-spacing: 0.01em;
+      margin-bottom: 4px;
     }
     h1 {
-      font-family: "Black Han Sans", "Do Hyeon", sans-serif;
-      font-size: 32px;
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--lime);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--navy);
     }
     .hero-tags {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.86);
+      color: var(--olive);
     }
     .hero-tags span {
-      background: rgba(17, 18, 14, 0.32);
-      padding: 3px 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
       border-radius: 6px;
     }
     .hero-links {
@@ -103,21 +119,22 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(17, 18, 14, 0.65);
-      border: 1px solid rgba(205, 232, 52, 0.45);
-      color: var(--lime);
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: #f3ede0;
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
     .pill-link.yt {
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--navy);
     }
-    .pill-link:active { opacity: 0.75; }
+    .pill-link:active { opacity: 0.78; }
 
     /* Search Bar */
     .search-wrap {
@@ -139,7 +156,7 @@
       color: var(--text-muted);
     }
     .search-input:focus {
-      border-color: var(--lime);
+      border-color: var(--navy);
     }
     .search-icon {
       position: absolute;
@@ -189,14 +206,15 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-family: "Do Hyeon", "Pretendard", sans-serif;
-      font-size: 14px;
+      font-family: "Pretendard", sans-serif;
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
     }
     .filter-btn.active {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: var(--lime-text);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #f3ede0;
     }
 
     .grid {
@@ -212,6 +230,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(33, 31, 26, 0.05);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -263,27 +282,28 @@
       align-items: center;
     }
     .num-badge {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(17, 18, 14, 0.85);
-      border: 1px solid rgba(205, 232, 52, 0.55);
-      color: var(--lime);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--navy);
+      color: var(--navy);
       font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
     }
     .status-badge {
       padding: 4px 11px;
-      border-radius: 999px;
-      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      border-radius: 6px;
+      font-family: "Pretendard", sans-serif;
       font-size: 12px;
-      letter-spacing: 0.03em;
-      background: var(--lime);
-      color: var(--lime-text);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--olive);
+      color: #fbf8f1;
     }
     .status-badge.pick {
-      background: var(--orange);
-      color: #ffffff;
+      background: var(--rust);
+      color: #fbf8f1;
     }
     .ftc-note {
       font-size: 11px;
@@ -324,7 +344,7 @@
       opacity: 0.55;
     }
     .thumb.active {
-      border-color: var(--lime);
+      border-color: var(--navy);
       opacity: 1;
     }
     .thumb img {
@@ -351,7 +371,7 @@
       color: var(--text-muted);
     }
     .brand-tag {
-      color: var(--orange);
+      color: var(--rust);
       font-weight: 700;
     }
     .item-title {
@@ -369,9 +389,9 @@
     }
     .item-price {
       font-family: "Barlow Condensed", "Pretendard", sans-serif;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
-      color: var(--lime);
+      color: var(--navy);
       line-height: 1.1;
     }
     .retail-price {
@@ -383,7 +403,7 @@
       font-family: "JetBrains Mono", "Pretendard", sans-serif;
       font-size: 12px;
       font-weight: 700;
-      color: var(--orange);
+      color: var(--rust);
     }
     .specs {
       display: grid;
@@ -427,7 +447,7 @@
     .dm-snippet strong {
       display: block;
       font-size: 11px;
-      color: var(--lime);
+      color: var(--olive);
       margin-bottom: 2px;
     }
     .dm-snippet span {
@@ -442,11 +462,12 @@
       gap: 6px;
       padding: 13px 14px;
       border-radius: 10px;
-      background: var(--lime);
-      color: var(--lime-text);
+      background: var(--navy);
+      color: #f3ede0;
       text-decoration: none;
-      font-family: "Do Hyeon", "Pretendard", sans-serif;
-      font-size: 16px;
+      font-family: "Pretendard", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
       text-align: center;
     }
     .btn-primary:active { opacity: 0.8; }
@@ -489,9 +510,9 @@
       cursor: pointer;
     }
     .page-btn.active {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: var(--lime-text);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #f3ede0;
     }
     .page-btn:disabled {
       opacity: 0.35;
@@ -514,18 +535,18 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <svg class="hero-top-tear" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L800,0 L800,6 L760,12 L720,7 L680,15 L635,8 L590,16 L540,9 L495,18 L445,8 L395,15 L345,7 L295,16 L245,9 L195,17 L145,8 L95,15 L45,9 L0,14 Z" fill="#1a2110"/>
-        <path d="M0,14 L45,9 L95,15 L145,8 L195,17 L245,9 L295,16 L345,7 L395,15 L445,8 L495,18 L540,9 L590,16 L635,8 L680,15 L720,7 L760,12 L800,6 L800,11 L760,16 L720,11 L680,19 L635,13 L590,20 L540,14 L495,22 L445,13 L395,19 L345,12 L295,20 L245,14 L195,21 L145,13 L95,19 L45,14 L0,18 Z" fill="#f3f4ef"/>
-      </svg>
+      <div class="hero-woven-bar">
+        <span>EST. 2026 · BAKKAT_NAMZA ARCHIVE</span>
+        <span>VINTAGE &amp; FLEA</span>
+      </div>
       <div class="hero-inner">
         <div>
-          <div class="hero-eyebrow">바깥으로 나온 집돌이 아재의 플리마켓</div>
+          <div class="hero-eyebrow">아메카지 · 빈티지 · 실착 소장품 플리마켓</div>
           <h1>바깥남자 히든 캐비닛</h1>
           <div class="hero-tags">
+            <span>#아메카지</span>
+            <span>#빈티지</span>
             <span>#아웃도어</span>
-            <span>#패션</span>
-            <span>#실착소장템</span>
             <span>직거래(성북·용산) &amp; 택배</span>
           </div>
         </div>
